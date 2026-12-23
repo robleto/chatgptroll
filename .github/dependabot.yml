@@ -1,0 +1,33 @@
+# Weekly security and patch updates for this app's npm packages.
+# Replaces the Devin "Weekly security patch PRs for live Next.js apps"
+# automation (retired Dec 2026). Dependabot runs on GitHub's side, so it
+# needs no Actions minutes and nothing on a laptop.
+#
+# Every Monday morning it opens at most one grouped PR that moves Next.js
+# and the other packages to their latest minor and patch releases, which is
+# where advisories for a release line get fixed. Major upgrades are left
+# alone, since those need real changes. The Netlify deploy preview on the
+# PR is the check that the site still builds.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "08:00"
+      timezone: "America/New_York"
+    open-pull-requests-limit: 2
+    groups:
+      weekly-patches:
+        update-types:
+          - "minor"
+          - "patch"
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
+    labels:
+      - "dependencies"
+    commit-message:
+      prefix: "chore(deps)"
